@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "colorStrategy": "semantic",
+  "fontFamily": 1,
+  "strokeWidth": 1,
+  "roughness": 1,
+  "fillStyle": "solid",
+  "background": "#ffffff",
+  "arrow": {"strokeWidth": 1, "roughness": 1}
+}

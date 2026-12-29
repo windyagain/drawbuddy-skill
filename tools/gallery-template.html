@@ -1,0 +1,191 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DrawBuddy · 图解画廊</title>
+<style>
+*{box-sizing:border-box}body{--ink:#182741;--accent:#315ae7;--line:#dce2ec;background:#f6f8fc;margin:0;color:var(--ink);font:15px/1.5 system-ui,"PingFang SC",sans-serif}button,a,input,select{font:inherit;color:inherit;cursor:pointer}button,input,select{border:0;background:none;padding:0}a{text-decoration:none}a:hover,button:hover{color:var(--accent)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #83abfc;outline-offset:3px}
+header{background:#fff;border-bottom:1px solid var(--line)}main,.bar{margin:auto;width:min(1320px,92%)}.bar,nav,section,footer,.controls,.opts,.brand,.line{display:flex;align-items:center;gap:14px}.bar{height:72px;gap:42px}.brand{font-size:22px;font-weight:760;gap:9px;letter-spacing:-.7px}.brand svg{width:34px}.gh{margin-left:auto;font-weight:600;font-size:14px}nav{height:100%;gap:28px}nav button{font-weight:600;height:100%;color:#667288;border-bottom:3px solid transparent;padding:3px 2px 0}nav .on{color:var(--accent);border-color:currentColor}
+section{padding:38px 0 22px;justify-content:space-between}h1{font-size:36px;line-height:1.25;margin:0 0 11px;letter-spacing:-1px}h1 span{position:relative;display:inline-block;isolation:isolate}h1 span:after{content:"";position:absolute;bottom:1px;left:2%;width:100%;background:#ffdf7d;height:9px;z-index:-1;transform:rotate(-2deg);border-radius:35% 8% 50% 14%}p{margin:0;color:#62728b}.search{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:white;border-radius:12px;padding:12px 15px;color:#71809b;width:300px;max-width:100%}input{cursor:text;color:#192640;min-width:0;width:100%}input::placeholder{color:#8490a4}
+.controls{gap:9px;flex-wrap:wrap;margin-bottom:23px;font-size:14px}.controls button,select,.opts>*{border:1px solid var(--line);border-radius:24px;padding:8px 16px;background:white;font-weight:550}select{padding:8px 9px}.controls .on,.primary{background:var(--ink);color:white;border-color:var(--ink)}#count{margin-left:auto;color:#697891;font-variant-numeric:tabular-nums}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}article{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:white;box-shadow:0 3px 6px #16214804;transition:.2s}article:hover{transform:translateY(-3px);box-shadow:0 10px 26px #182a550d;border-color:#b9c8e5}.pic{display:grid;place-items:center;container-type:size;overflow:hidden;background:white}.open{aspect-ratio:1.56;width:100%;padding:16px;cursor:zoom-in;position:relative;border-bottom:1px solid #edf0f5}.cut{overflow:hidden;width:min(100cqw,calc(100cqh * var(--ratio)));aspect-ratio:var(--ratio)}.cut img{width:100%;display:block}article .text{padding:15px 19px 18px}.line{font-size:13px;color:#66738b;gap:9px}.tag{color:#3157bf;font-weight:600;background:#edf3ff;padding:3px 9px;border-radius:6px}.tag[data-s=pencil]{color:#9b4b16;background:#fff0df}.tag[data-s=handdrawn]{color:#136d62;background:#e4f6ed}h2{font-size:18px;margin:0 0 10px;line-height:1.45}h2 button{text-align:left}.more{margin-left:auto;font-size:13px}.more:hover, .tag:hover{text-decoration:underline}.empty{grid-column:1/-1;text-align:center;padding:50px}.empty button{color:var(--accent)}footer{padding:36px 0;color:#74829b;font-size:13px;justify-content:space-between}
+dialog{padding:0;border:0;border-radius:19px;width:min(1070px,94vw);max-height:94dvh;color:inherit}dialog::backdrop{background:#101b32ba;backdrop-filter:blur(6px)}body:has(dialog[open]){overflow:hidden}dialog .line{padding:17px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}#title{margin:0;color:var(--ink)}#close{margin-left:auto;font-size:24px;width:36px;border-radius:50%;background:#f3f6fb}#big{height:clamp(240px,55dvh,700px);padding:16px}#pages{text-align:center;padding:5px 0 12px;font-weight:600}#pages button{margin:0 22px;font-size:22px;line-height:1;vertical-align:middle}button:disabled{opacity:.24;pointer-events:none}.prompt{padding:18px 24px 22px;background:#f6f8fc;border-top:1px solid var(--line)}#prompt{font-size:15px;color:#394962;user-select:all}.opts{margin-top:15px;font-size:14px;gap:8px;flex-wrap:wrap}.opts>*{border-radius:9px}.opts .primary{color:white;background:var(--accent);border-color:var(--accent)}#zoom{margin-left:auto}.large #big{height:65dvh;display:block;overflow:auto}.large .cut{width:max(1180px,150%)}[hidden]{display:none!important}
+@media(max-width:1030px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{gap:24px}.search{width:230px}}
+@media(max-width:710px){.bar{height:auto;flex-wrap:wrap;padding-top:14px;gap:8px}.brand{font-size:20px}nav{order:3;width:100%;height:46px}section{align-items:start;flex-direction:column;padding:25px 0 14px}h1{font-size:29px}.search{width:100%;padding:10px 13px}.controls{gap:6px;font-size:13px;margin-bottom:16px}.controls button,select,.opts>*{padding:7px 10px}#grid{grid-template-columns:1fr;gap:15px}#count{display:none}#big{height:41dvh;padding:8px}dialog .line,.prompt{padding:12px}#title{font-size:15px;max-width:63%}.opts{font-size:13px}footer{display:block}}
+
+#big{padding:0;display:flex;overflow:hidden;overscroll-behavior-x:contain}
+#big .slide{flex:0 0 100%;height:100%;padding:16px;user-select:none;-webkit-user-select:none}
+dialog:not(.large) #big.series{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+#big::-webkit-scrollbar{display:none}
+#big.series .slide{scroll-snap-align:start;scroll-snap-stop:always}
+dialog:not(.large) #big.dragging{scroll-snap-type:none;cursor:grabbing}
+dialog.large #big{display:block;overflow:auto}
+dialog.large #big .slide{display:none}
+dialog.large #big .slide.active{display:block;container-type:normal;overflow:visible;height:auto}
+#pages{padding:0 0 12px}
+#pages button{width:40px;height:40px;background:#f0f4ff;border-radius:50%;color:#2851c3;margin:0 14px}
+#num{font-variant-numeric:tabular-nums}
+#hint{font-size:12px;color:#78869c;font-weight:400;margin-top:6px}
+@media(max-width:710px){#big .slide{padding:8px}}
+#filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.controls{gap:8px}.controls button,select{padding:7px 11px}.usage{min-height:3.1em;margin:6px 0 12px;font-size:14px}.line{flex-wrap:wrap}.open{position:relative}.tag[data-s="minimal-sketch"]{color:#116656;background:#e9f7ef}.text{overflow-wrap:anywhere}
+@media(max-width:710px){#filters{gap:5px}.controls button,select{padding:7px 9px}nav{justify-content:space-between;gap:3px}.usage{min-height:0}.line{gap:6px}}
+#choose{max-width:min(100%,365px);font-size:14px;border-radius:9px}#check{font-size:14px;margin:0 0 10px;color:#526484}#check b{color:#2144ab}.usage{color:#4b5b76}article{display:flex;flex-direction:column}.text{flex:auto;display:flex;flex-direction:column}.text .line{margin-top:auto}#expand{color:#3157bf}#filters:empty{display:none}.more{color:#3157bf}.open{flex-shrink:0}
+@media(max-width:710px){#count{display:block;font-size:12px}#choose{order:4;width:100%}#big{height:33dvh}#title{max-width:58%}#check{font-size:13px}}
+</style>
+<header><div class="bar"><a class="brand" href="#"><svg viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="11" fill="#3057e5"/><path d="M7 24Q9 12 13 16T17 23Q21 28 26 23" stroke="white" stroke-width="2.6" stroke-linecap="round"/><path d="M18 18L24 7Q25 5 27 6L29 7Q31 8 30 10L23 21L17 24Z" fill="#ffdf7d"/><path d="M18 18L23 21" stroke="#3057e5" stroke-width="1.6"/></svg>DrawBuddy</a><nav><button class="on" id="styles">画风一览</button><button id="home">全部作品</button><button id="same">同题对照</button></nav><a class="gh" href="https://github.com/windyagain/drawbuddy-skill" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main><section><div><h1><span id="heading">图解画廊</span></h1><p id="desc"></p></div><label class="search"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" placeholder="搜索缓存、TCP、彩铅风…" aria-label="搜索作品"></label></section>
+<div class="controls"><div id="filters"></div><select id="forms" aria-label="按输出形式筛选"><option value="">全部形式</option><option>单图</option><option>图卡</option></select><select id="kinds" aria-label="按图种筛选"><option value="">所有图种</option></select><button id="expand" hidden></button><span id="count" aria-live="polite"></span></div>
+<div id="grid"></div><footer><span>DrawBuddy　·　智能绘图实验画廊</span><span>示例提示词可按业务改写，实际效果随模型与版本变化。</span></footer></main>
+<dialog aria-labelledby="title"><div class="line"><h2 id="title"></h2><button class="tag" id="pick"></button><select id="choose" hidden aria-label="切换作品或画风"></select><button id="close" aria-label="关闭">×</button></div><div class="pic" id="big"></div><div id="pages"><button id="prev" aria-label="上一页">←</button><span id="num" aria-live="polite"></span><button id="next" aria-label="下一页">→</button><div id="hint">左右滑动翻页</div></div><div class="prompt"><p id="check"></p><p id="prompt"></p><p id="credit" style="font-size:12px;margin-top:8px" hidden></p><div class="opts"><button class="primary" id="copy">复制提示词</button><a id="download">下载 PNG</a><button id="zoom">放大细节</button></div></div></dialog>
+<script>
+const db=__DATA__;
+const $=s=>document.querySelector(s),D=$('dialog'),grid=$('#grid'),q=$('input'),kinds=$('#kinds'),forms=$('#forms');
+let tab='styles',filter='',cur,page=0,items,expanded=false,group=[];
+const main=Object.keys(db.styles);
+const fullName=c=>db.styles[c.s];
+const workTitle=c=>c.variant?c.t+' · '+c.variant:c.t;
+const choose=$('#choose');
+const topics=Object.fromEntries(db.samples.filter(c=>c.topic).map(c=>[c.topic,c.t]));
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const norm=s=>s.toLowerCase().replace(/\s/g,'');
+for(let key of new Set(db.samples.map(a=>a.k)))kinds.add(new Option(key,key));
+function pic(c,i=0){let pad=c.inset||0,h=c.h-(c.n-1)*c.stride-2*pad;return '<div class="cut" style="--ratio:'+c.w/h+'"><img draggable="false" alt="'+esc(c.t)+' 第 '+(i+1)+' 页" style="transform:translateY(-'+100*(i*c.stride+pad)/c.h+'%)" src="'+(db.prefix+db.imgs[c.img])+'"></div>'}
+// Grouping controls presentation only. Every member retains its own prompt and pages.
+function grouped(src,key){
+ const buckets=new Map();
+ for(const c of src){
+   const id=key(c);
+   if(!buckets.has(id))buckets.set(id,[]);
+   buckets.get(id).push(c);
+ }
+ return Array.from(buckets.values());
+}
+function draw(){
+ const text=norm(q.value),compare=tab==='same',styles=tab==='styles';
+ if(compare&&!filter)filter=Object.keys(topics)[0];
+ for(const b of document.querySelectorAll('nav button')){
+   b.classList.toggle('on',b.id===tab);b.setAttribute('aria-pressed',b.id===tab)
+ }
+ forms.hidden=kinds.hidden=compare;
+ $('#heading').textContent=compare?'同题对照':styles?'画风一览':db.styles[filter]||'全部作品';
+ $('#desc').textContent=compare?'选一个主题，对比不同画风的轮廓、笔触和层次。':styles?'从画面特征挑选画风。点开看大图、切换作品，或复制提示词试画自己的主题。':db.traits[filter]||'相同主题收在一起，点开可切换画风。也可以展开查看每一件作品。';
+ const choices=styles?{}:compare?topics:{'':'全部',...db.styles};
+ $('#filters').innerHTML=Object.entries(choices).map(([key,label])=>'<button data-f="'+esc(key)+'" aria-pressed="'+(filter===key)+'" class="'+(filter===key?'on':'')+'">'+esc(label)+'</button>').join('');
+ const src=db.samples.filter(a=>(compare?a.topic===filter:!filter||a.s===filter)&&
+  (!kinds.value||kinds.value===a.k)&&(!forms.value||a.form===forms.value)&&
+  norm([workTitle(a),a.p,fullName(a),a.k,a.form,a.s,db.traits[a.s],...db.aliases[a.s]].join(' ')).includes(text));
+ if(styles||compare)src.sort((a,b)=>main.indexOf(a.s)-main.indexOf(b.s));
+ const groups=grouped(src,c=>styles||compare?c.s:c.topic||c.img);
+ items=tab==='home'&&expanded?src.map(c=>[c]):groups;
+ for(const rows of items){
+    const index=rows.findIndex(c=>styles?c.cover:!c.variant);
+    if(index>0)rows.unshift(...rows.splice(index,1));
+ }
+ $('#expand').hidden=tab!=='home'||groups.length===src.length;
+ $('#expand').textContent=expanded?'合并同题':'全部展开';
+ $('#count').textContent=(styles?items.length+' 种画风 · ':items.length<src.length?items.length+' 组 · ':'')+src.length+' 件作品';
+ grid.innerHTML=items.map((rows,i)=>{
+   const c=rows[0],title=styles||compare?fullName(c):rows.length>1?c.t:workTitle(c);
+   const multi=rows.length>1;
+   const sub=styles?rows.length+' 件作品':(c.n>1?'图卡 · '+c.n+' 页':c.k);
+   const countStyles=new Set(rows.map(x=>x.s)).size;
+   const tag=styles?'看该画风':!multi?fullName(c):countStyles===1?rows.length+' 个版本':countStyles+' 种画风';
+   const cross=tab==='home'&&c.topic&&!multi?'<button class="tag" data-compare="'+esc(c.topic)+'">同题对照</button>':'';
+   const action=multi&&!styles?'data-i="'+i+'"':'data-s="'+c.s+'"';
+   return '<article><button class="open pic" data-i="'+i+'" aria-label="放大 '+esc(title)+'">'+pic(c)+'</button><div class="text"><h2><button data-i="'+i+'">'+esc(title)+'</button></h2>'+
+     (styles||compare?'<p class="usage">'+esc(db.traits[c.s])+'</p>':'')+
+     '<div class="line"><button class="tag" '+action+'>'+esc(tag)+'</button>'+esc(sub)+cross+'<button class="more" data-i="'+i+'">查看 ↗</button></div></div></article>';
+ }).join('')||'<p class="empty">没有找到匹配的图解。<button id="reset">清除筛选</button></p>';
+}
+function syncHash(){
+ const id=tab==='home'&&filter?filter:tab;
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+}
+function mode(next,f=''){tab=next;filter=f;forms.value=kinds.value=q.value='';expanded=false;draw();syncHash();window.scrollTo(0,0)}
+$('nav').onclick=e=>{if(e.target.matches('button'))mode(e.target.id)};
+$('.brand').onclick=e=>{e.preventDefault();mode('styles')};
+q.oninput=kinds.onchange=forms.onchange=draw;
+$('#expand').onclick=()=>{expanded=!expanded;draw()};
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;draw();syncHash()};
+grid.onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.id==='reset')mode(tab);else if(b.dataset.compare)mode('same',b.dataset.compare);else if(b.dataset.s)mode('home',b.dataset.s);else show(items[+b.dataset.i])};
+const big=$('#big'),download=$('#download');
+let drag=null;
+const current=()=>cur.variants?.[page]||cur;
+function updateDetails(){
+ const c=current();
+ $('#title').textContent=workTitle(c);
+ if(cur.variants)choose.selectedIndex=page;
+ $('#check').innerHTML='<b>'+esc(fullName(c))+'</b>　'+esc(db.traits[c.s])+'。'+esc(db.checks[c.s]);
+ $('#pick').textContent=fullName(c);
+ $('#prompt').textContent=c.p;
+ const note=c.credit||'';
+ $('#credit').hidden=!note;$('#credit').textContent=note;
+ download.hidden=c.n>1;
+ if(download.hidden){download.removeAttribute('href');download.removeAttribute('download')}
+ else{download.href=(db.prefix+db.imgs[c.img]);download.download=c.t+'-'+fullName(c)+'.png'}
+ $('#copy').textContent='复制提示词';
+}
+function updatePage(n){
+ page=Math.min(cur.n-1,Math.max(0,n));
+ [...big.children].forEach((slide,i)=>{
+  slide.classList.toggle('active',i===page);
+  slide.setAttribute('aria-hidden',String(i!==page));
+ });
+ updateDetails();
+ $('#num').textContent=(page+1)+' / '+cur.n;
+ $('#prev').disabled=!page;$('#next').disabled=page===cur.n-1;
+}
+function turn(n){
+ updatePage(n);
+ big.scrollTo(D.classList.contains('large')?0:page*big.clientWidth,0);
+}
+function show(rows){
+ group=rows;
+ choose.hidden=rows.length===1;
+ choose.replaceChildren(...rows.map((c,i)=>new Option(fullName(c)+' · '+workTitle(c),i)));
+ openWork(0);
+}
+choose.onchange=()=>openWork(choose.selectedIndex);
+function openWork(idx){
+ const c=group.length>1&&group.every(x=>x.n===1)
+    ? {...group[idx],variants:group,n:group.length,start:idx} : group[idx];
+
+ cur=c;$('#pages').hidden=c.n===1;
+ $('#hint').textContent=c.variants?'左右滑动切换作品':'左右滑动翻页';
+ D.classList.remove('large');$('#zoom').textContent='放大细节';
+ $('#hint').hidden=false;
+ big.classList.toggle('series',c.n>1);
+ big.innerHTML=Array.from({length:c.n},(_,i)=>'<div class="pic slide">'+(c.variants?pic(c.variants[i]):pic(c,i))+'</div>').join('');
+ if(!D.open)D.showModal();turn(c.start||0);D.scrollTop=0;
+}
+function carousel(){return D.open&&cur.n>1&&!D.classList.contains('large')}
+big.addEventListener('scroll',()=>{
+ if(!carousel()||drag||!big.clientWidth)return;
+ let index=Math.round(big.scrollLeft/big.clientWidth);
+ if(index!==page)updatePage(index);
+},{passive:true});
+big.ondragstart=()=>false;
+big.onpointerdown=e=>{
+ if(!carousel()||e.pointerType!=='mouse'||e.button!==0)return;
+ drag={start:e.clientX,offset:big.scrollLeft,index:page,id:e.pointerId};
+ big.setPointerCapture(e.pointerId);big.classList.add('dragging');
+};
+big.onpointermove=e=>{if(drag?.id===e.pointerId)big.scrollLeft=drag.offset+drag.start-e.clientX};
+function finishDrag(e){
+ if(drag?.id!==e.pointerId)return;
+ const dx=e.type==='pointerup'?drag.start-e.clientX:0;
+ const dest=drag.index+(Math.abs(dx)>Math.min(64,big.clientWidth*.16)?Math.sign(dx):0);
+ drag=null;big.classList.remove('dragging');turn(dest);
+}
+big.onpointerup=big.onpointercancel=big.onlostpointercapture=finishDrag;
+$('#zoom').onclick=()=>{
+ const large=D.classList.toggle('large');
+ $('#zoom').textContent=large?'适应窗口':'放大细节';$('#hint').hidden=large;
+ turn(page);
+};
+$('#pick').onclick=()=>{const c=current();D.close();mode('home',c.s)};$('#close').onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()};
+$('#prev').onclick=()=>turn(page-1);$('#next').onclick=()=>turn(page+1);
+D.onkeydown=e=>{if(e.target===choose)return;if(e.key==='ArrowRight')turn(page+1);if(e.key==='ArrowLeft')turn(page-1)};
+$('#copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(current().p);ok=true}catch{let r=document.createRange();r.selectNodeContents($('#prompt'));getSelection().removeAllRanges();getSelection().addRange(r);try{ok=document.execCommand('copy')}catch{}}$('#copy').textContent=ok?'已复制 ✓':'已选中，请手动复制'};
+const legacy=new Map([['monochrome','clean'],['infographic','clean'],['tech-blog','clean'],['technical','clean'],['handdrawn','clean'],['whiteboard','outline']]);
+const hash=legacy.get(location.hash.slice(1))||location.hash.slice(1);
+if(Object.hasOwn(db.styles,hash))mode('home',hash);
+else if(['home','same'].includes(hash))mode(hash);
+else draw();
+</script></html>

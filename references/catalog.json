@@ -1,0 +1,285 @@
+[
+  {
+    "name": "drawing",
+    "description": "智能绘图通用规范，指导任务判断、画风选择、素材使用、编辑和验收"
+  },
+  {
+    "name": "architecture",
+    "description": "服务架构、系统依赖、调用链及架构图调整"
+  },
+  {
+    "name": "sequence",
+    "description": "绘制交互时序图、协议握手、请求响应、异步回调，调整消息顺序与编号"
+  },
+  {
+    "name": "flowchart",
+    "description": "绘制业务流程图、条件分支、异常补偿和重试路径，梳理业务步骤"
+  },
+  {
+    "name": "state",
+    "description": "绘制状态机、订单生命周期、审批状态迁移，检查事件与回退路径"
+  },
+  {
+    "name": "presentation",
+    "description": "所有画风通用的图卡与系列页面组织，处理单页、分页、间距和交付"
+  },
+  {
+    "name": "layout-swimlane",
+    "description": "泳道布局，适合跨部门业务流程、角色协作、跨服务职责与交接。按责任主体划分泳道，突出交接点。"
+  },
+  {
+    "name": "layout-layered",
+    "description": "卡片分层布局，适合软件架构、平台能力、系统依赖和模块设计。按抽象层级摆放容器和卡片，突出层间依赖。"
+  },
+  {
+    "name": "layout-split",
+    "description": "左文右图，适合一页讲清一个概念"
+  },
+  {
+    "name": "library",
+    "description": "社区素材库检索、核验、组件拆分和重组"
+  },
+  {
+    "name": "use-cases",
+    "description": "场景，按受众与任务选信息层级和可读性，不指定画法或页数"
+  },
+  {
+    "name": "annotations",
+    "description": "讲解与装饰，按需叠加提示、标注和装饰，保持图种语义"
+  },
+  {
+    "name": "appearance",
+    "description": "外观，按需改变配色、背景与纸面，不替换主体造型"
+  },
+  {
+    "name": "style-pencil",
+    "description": "彩铅风，用椭圆顶、侧面或叠片画出体积，在主面铺开清晰的彩色斜排线",
+    "image": "assets/examples/logs.png",
+    "aliases": [
+      "彩铅风",
+      "彩铅手绘风",
+      "Basic system design 风格"
+    ],
+    "files": {
+      "cards.png": "assets/pencil/series.png",
+      "components.png": "assets/pencil/components.png",
+      "components.json": "assets/pencil/components.json",
+      "source.excalidraw": "assets/pencil/source.excalidraw"
+    },
+    "signature": "用椭圆顶、侧面或叠片画出体积，在主面铺开清晰的彩色斜排线",
+    "visualCheck": "逐个看主体，缩小仍有色面，放大能辨认斜线与纸白。只给角标排线不够。"
+  },
+  {
+    "name": "style-minimal-sketch",
+    "description": "极简手绘，用几笔黑色细线勾出物件，短标签放在轮廓外，少量实色点题",
+    "image": "assets/kits/minimal-sketch/cover.png",
+    "aliases": [
+      "极简手绘",
+      "极简手绘风",
+      "极简线稿风",
+      "手绘线稿风"
+    ],
+    "files": {
+      "cards.png": "assets/kits/minimal-sketch/cards.png",
+      "components.png": "assets/kits/minimal-sketch/components.png",
+      "components.json": "assets/kits/minimal-sketch/components.json",
+      "source.excalidraw": "assets/kits/minimal-sketch/source.excalidraw"
+    },
+    "signature": "用几笔黑色细线勾出物件，短标签放在轮廓外，少量实色点题",
+    "visualCheck": "遮住文字仍看得出物件。去掉多余的框、纹理和内部分隔。"
+  },
+  {
+    "name": "style-outline",
+    "description": "白板手绘，彩色马克笔勾出空心轮廓，转角和收笔处有轻微重影",
+    "image": "assets/showcase/outline.png",
+    "aliases": [
+      "白板手绘",
+      "白板手绘风",
+      "白板描边风",
+      "白板教学风",
+      "教学圈注",
+      "圈注讲解"
+    ],
+    "files": {
+      "cards.png": "assets/kits/outline/cards.png",
+      "components.png": "assets/kits/outline/components.png",
+      "components.json": "assets/kits/outline/components.json",
+      "source.excalidraw": "assets/kits/outline/source.excalidraw"
+    },
+    "signature": "彩色马克笔勾出空心轮廓，转角和收笔处有轻微重影",
+    "visualCheck": "缩小看彩色轮廓，放大看错开的笔迹。遮住旁注仍有白板笔触，框内和画布连成一片。"
+  },
+  {
+    "name": "style-pixel",
+    "description": "像素风，用整格色块拼出物件，外轮廓和内部图案都沿网格逐级转折",
+    "image": "assets/showcase/pixel.png",
+    "aliases": [
+      "像素风"
+    ],
+    "files": {
+      "cards.png": "assets/kits/pixel/cards.png",
+      "components.png": "assets/kits/pixel/components.png",
+      "components.json": "assets/kits/pixel/components.json",
+      "source.excalidraw": "assets/kits/pixel/source.excalidraw"
+    },
+    "signature": "用整格色块拼出物件，外轮廓和内部图案都沿网格逐级转折",
+    "visualCheck": "遮住装饰和标题，主体的斜边、转角和内部符号仍能看到相同大小的像素阶梯。"
+  },
+  {
+    "name": "style-sticky",
+    "description": "纸张拼贴，用有独立纸边的便签拼出层次，轻微偏角、薄投影和固定点交代前后关系",
+    "image": "assets/showcase/sticky.png",
+    "aliases": [
+      "纸张拼贴",
+      "纸张拼贴风",
+      "便利贴风"
+    ],
+    "files": {
+      "cards.png": "assets/kits/sticky/cards.png",
+      "components.png": "assets/kits/sticky/components.png",
+      "components.json": "assets/kits/sticky/components.json",
+      "source.excalidraw": "assets/kits/sticky/source.excalidraw"
+    },
+    "signature": "用有独立纸边的便签拼出层次，轻微偏角、薄投影和固定点交代前后关系",
+    "visualCheck": "能辨认露出的底板和每张纸的边缘。移动一张纸时，文字、图钉和投影应随纸一起移动。"
+  },
+  {
+    "name": "style-doodle",
+    "description": "手账涂鸦风，在同一页纸上画出随手小画，用手写旁注和荧光笔迹标出重点",
+    "image": "assets/showcase/doodle.png",
+    "aliases": [
+      "手账涂鸦风",
+      "手帐涂鸦风",
+      "手账涂鸦",
+      "手帐涂鸦",
+      "手账装饰"
+    ],
+    "files": {
+      "cards.png": "assets/kits/doodle/cards.png",
+      "components.png": "assets/kits/doodle/components.png",
+      "components.json": "assets/kits/doodle/components.json",
+      "source.excalidraw": "assets/kits/doodle/source.excalidraw"
+    },
+    "category": "annotations",
+    "label": "手账装饰",
+    "usage": "给对象添加少量胶带、荧光短划或小涂鸦。",
+    "signature": "在同一页纸上画出随手小画，用手写旁注和荧光笔迹标出重点",
+    "visualCheck": "遮住胶带和纸纹，仍能看见与内容有关的小画和贴近关键词的手写标记。"
+  },
+  {
+    "name": "style-dark",
+    "description": "暗黑科技风，在深色面上用亮边标出活跃节点，沿连续亮线追踪数据流",
+    "image": "assets/showcase/dark.png",
+    "aliases": [
+      "暗黑科技风",
+      "暗黑科技",
+      "暗黑科技风格",
+      "暗色高亮"
+    ],
+    "files": {
+      "cards.png": "assets/kits/dark/cards.png",
+      "components.png": "assets/kits/dark/components.png",
+      "components.json": "assets/kits/dark/components.json",
+      "source.excalidraw": "assets/kits/dark/source.excalidraw"
+    },
+    "category": "appearance",
+    "label": "暗色高亮",
+    "usage": "深底、亮边和局部高亮，保证导出对比度。",
+    "signature": "在深色面上用亮边标出活跃节点，沿连续亮线追踪数据流",
+    "visualCheck": "在缩略图上能顺着亮线找到起点、转折和终点，暗面之间有层次，背景纹理不干扰路径。"
+  },
+  {
+    "name": "style-blueprint",
+    "description": "工程蓝图风，深蓝图纸上画细线结构，用刻度、定位十字和工程标注交代位置",
+    "image": "assets/showcase/blueprint.png",
+    "aliases": [
+      "工程蓝图风",
+      "蓝图风",
+      "工程蓝图",
+      "工程图纸背景"
+    ],
+    "files": {
+      "cards.png": "assets/kits/blueprint/cards.png",
+      "components.png": "assets/kits/blueprint/components.png",
+      "components.json": "assets/kits/blueprint/components.json",
+      "source.excalidraw": "assets/kits/blueprint/source.excalidraw"
+    },
+    "category": "appearance",
+    "label": "工程图纸背景",
+    "usage": "按需要启用蓝底、网格、角标或刻度，网格弱于主体。",
+    "signature": "深蓝图纸上画细线结构，用刻度、定位十字和工程标注交代位置",
+    "visualCheck": "能辨认参照尺度和定位记号，主结构比辅助线更清楚，不添加虚构尺寸。"
+  },
+  {
+    "name": "style-pastel",
+    "description": "马卡龙风，用柔和圆润的浅色块拼出主体，靠相邻色面的深浅变化区分层次",
+    "image": "assets/showcase/pastel.png",
+    "aliases": [
+      "马卡龙风",
+      "马卡龙",
+      "马卡龙配色"
+    ],
+    "files": {
+      "cards.png": "assets/kits/pastel/cards.png",
+      "components.png": "assets/kits/pastel/components.png",
+      "components.json": "assets/kits/pastel/components.json",
+      "source.excalidraw": "assets/kits/pastel/source.excalidraw"
+    },
+    "category": "appearance",
+    "label": "马卡龙配色",
+    "usage": "选柔和低饱和色，保持主要文字和细线清晰。",
+    "signature": "用柔和圆润的浅色块拼出主体，靠相邻色面的深浅变化区分层次",
+    "visualCheck": "缩小后能直接认出浅色面组成的物件，轮廓无需深色框线支撑，深色标签清楚可读。"
+  },
+  {
+    "name": "style-apple",
+    "description": "Apple 发布会风，用大幅留白托起一个主角，配一句醒目的短标题",
+    "image": "assets/showcase/apple.png",
+    "aliases": [
+      "Apple 发布会风",
+      "Apple发布会风",
+      "苹果发布会风",
+      "Apple 发布会",
+      "苹果发布会",
+      "极简投屏"
+    ],
+    "files": {
+      "cards.png": "assets/kits/apple/cards.png",
+      "components.png": "assets/kits/apple/components.png",
+      "components.json": "assets/kits/apple/components.json",
+      "source.excalidraw": "assets/kits/apple/source.excalidraw"
+    },
+    "category": "use-cases",
+    "label": "极简投屏",
+    "usage": "用留白、短标题和单一主视觉聚焦内容。",
+    "signature": "用大幅留白托起一个主角，配一句醒目的短标题",
+    "visualCheck": "缩成小图后视线停在同一个主体上。辅助文字和连线可读，亮度与面积都让位于主体。"
+  },
+  {
+    "name": "style-clean",
+    "description": "简洁框图，精确的几何框与细直线沿基线对齐，用间距和字级划分主次",
+    "image": "assets/examples/orders.png",
+    "aliases": [
+      "简洁框图",
+      "简洁框图风",
+      "简洁专业风",
+      "技术评审风",
+      "技术评审",
+      "教学手绘风",
+      "教学名牌",
+      "色条框图风",
+      "技术博客风",
+      "极简黑白风",
+      "极简黑白",
+      "黑白打印"
+    ],
+    "files": {
+      "cards.png": "assets/kits/clean/cards.png",
+      "components.png": "assets/kits/clean/components.png",
+      "components.json": "assets/kits/clean/components.json",
+      "source.excalidraw": "assets/kits/clean/source.excalidraw"
+    },
+    "signature": "精确的几何框与细直线沿基线对齐，用间距和字级划分主次",
+    "visualCheck": "去掉强调色仍能沿主线读完。每个框有明确语义，避免层层套框和界面式装饰。"
+  }
+]

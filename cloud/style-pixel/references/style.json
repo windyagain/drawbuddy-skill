@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "colorStrategy": "semantic",
+  "roughness": 0,
+  "strokeWidth": 4,
+  "background": "#FFF6DA",
+  "arrow": {
+    "strokeWidth": [
+      1,
+      3
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "colorStrategy": "semantic",
+  "fontFamily": 5,
+  "roughness": 2,
+  "strokeWidth": 2,
+  "transparent": true,
+  "background": "#ffffff",
+  "arrow": {
+    "roughness": 1,
+    "head": "arrow"
+  }
+}
