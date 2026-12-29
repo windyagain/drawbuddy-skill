@@ -59,10 +59,10 @@ test('one WorkBuddy entry follows drawing policy updates and keeps the last vali
   const zip=path.join(tmp,'drawbuddy-workbuddy-'+version+'.zip');
   const packaged=await run('python3',['-c',`import sys,zipfile
 with zipfile.ZipFile(sys.argv[1]) as z:
-    assert z.namelist()==['drawbuddy/SKILL.md']
+    assert z.namelist()==['drawbuddy/SKILL.md','drawbuddy/scripts/drawbuddy.mjs']
     sys.stdout.buffer.write(z.read('drawbuddy/SKILL.md'))`,zip]);
   assert.equal(packaged.stdout,entry);
-  const args=entry.match(/npx --yes drawbuddy@[0-9.]+ (skills show drawing)`/)[1].split(' ');
+  const args=entry.match(/scripts\/drawbuddy\.mjs" (skills show drawing)`/)[1].split(' ');
   const file=path.join(tmp,'excalidraw/drawing/references/layout.md');
   const env={...process.env,DRAWBUDDY_SKILLS_URL:pathToFileURL(path.join(tmp,'excalidraw')+'/').href,
     DRAWBUDDY_CACHE:path.join(tmp,'cache')};
@@ -227,6 +227,8 @@ test('card names work for a style with no dedicated card example', async t=>{
   await fs.mkdir(path.join(tmp,'references'));
   await fs.copyFile(path.join(root,'tools/package.py'),path.join(tmp,'tools/package.py'));
   await fs.copyFile(path.join(root,'SKILL.md'),path.join(tmp,'SKILL.md'));
+  await fs.mkdir(path.join(tmp,'scripts'));
+  await fs.copyFile(path.join(root,'scripts/drawbuddy.mjs'),path.join(tmp,'scripts/drawbuddy.mjs'));
   const specs=[{name:'presentation',description:'分页'},
     {name:'style-sample',aliases:['示例风'],description:'示例风',image:'sample.png'}];
   await fs.writeFile(path.join(tmp,'references/catalog.json'),JSON.stringify(specs));

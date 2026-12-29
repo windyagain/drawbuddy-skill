@@ -2,13 +2,18 @@
 
 在 WorkBuddy 里用中文描述需求，生成可编辑的 Excalidraw 架构图、时序图、流程图或状态图。想调整已有图时，直接说要改哪个节点、哪条箭头，或附上原画布文件。
 
-**[下载 WorkBuddy 安装包 v1.2.0](https://github.com/windyagain/drawbuddy-skill/raw/refs/heads/main/drawbuddy-workbuddy-1.2.0.zip)** · [查看入口规则](SKILL.md) · [查看高清效果图](assets/flash-sale.png)
+**[下载 WorkBuddy 安装包 v1.2.1](https://github.com/windyagain/drawbuddy-skill/raw/refs/heads/main/drawbuddy-workbuddy-1.2.1.zip)** · [查看入口规则](SKILL.md) · [查看高清效果图](assets/flash-sale.png)
 
-## 智能绘图 1.2.0
+## 智能绘图 1.2.1
 
-WorkBuddy 安装包只包含一个入口。每次任务先执行 `npx --yes drawbuddy@0.2.1 skills show drawing` 读取[通用绘图规范](references/drawing.md)，再按需取图种、布局、画风和素材。联网失败时优先使用已校验的本地缓存。首次使用需联网。
+WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动脚本读取[通用绘图规范](references/drawing.md)，再按需获取图种、布局、画风和素材。首次使用需要联网。
 
-从 1.1.3 升级时替换旧入口，避免保留两个同名技能。后续修改通用决策、画风参数、参考图或组件时，更新静态资源即可。若更改命令协议、固定 CLI 版本或权限边界，再更新入口。
+从 1.2.0 或更早版本升级时，请导入完整 ZIP 替换同名入口。旧包固定了 CLI 版本，无法自行切换到新策略。此后日常更新 CLI、绘图规范或画风无需重装入口。
+
+- 首次启动解析 npm 的 `drawbuddy@latest`，安装并检查 CLI 能否启动。后续 24 小时直接运行本地副本。到期后的首次调用检查一次，有新版才安装。没有定时后台任务。
+- 检查或安装失败时继续使用已有副本，24 小时后再检查。显式离线模式跳过更新检查，不推迟下次联网检查。未安装过且无可用 npm 缓存时，需要先联网安装。
+- CLI 默认缓存目录为 `~/.cache/drawbuddy/cli`，设置 `DRAWBUDDY_CACHE` 可切换缓存根目录。画风、组件和通用决策使用独立的按需更新机制，不受 24 小时限制。
+- 在仓库根目录运行 `node scripts/drawbuddy.mjs skills show drawing` 可验证入口。使用 `node scripts/drawbuddy.mjs --offline skills show drawing` 检查离线缓存。
 
 维护者使用 `python3 -B tools/package.py 新输出目录` 构建单入口 ZIP 和独立资源包。将 DRAWBUDDY_SKILLS_URL 指向含 index.json 的 excalidraw/ 测试目录，DRAWBUDDY_TEST_CLI 指向配套 draw.mjs 的绝对路径。运行 `node --test tools/test-*.mjs`。上线时保留兼容路径，先发布资源文件，再更新 manifest.json 和 index.json，最后更新 drawing 通用规范。
 
@@ -43,14 +48,14 @@ WorkBuddy 安装包只包含一个入口。每次任务先执行 `npx --yes draw
 
 维护内置图形时运行 `python3 tools/style-kits.py 临时目录`，可在末尾加风格短名只重建特定套件。工具使用本机 CLI 转换原生画布，保留未选中的套件，三页可编辑示例留在临时目录。极简手绘组件和同题样张用 `python3 tools/minimal-sketch.py 临时目录` 生成，保留三页原作作为独立参考。仅更新静态资源时重新打包资源树即可，入口和 CLI 不需要重新安装。
 
-## 已发布版 1.2.0 安装
+## 已发布版 1.2.1 安装
 
-1. 准备 [Node.js 22 或更高版本](https://nodejs.org/)，并确认终端可以运行 `node --version` 和 `npx --version`。
+1. 准备 [Node.js 22 或更高版本](https://nodejs.org/)，并确认终端可以运行 `node --version` 和 `npm --version`。
 2. 下载上方的安装包，保留 ZIP 格式。GitHub 的 **Code → Download ZIP** 会打包整个仓库，请选上方的专用安装包。
 3. 在 WorkBuddy 打开「专家·技能·连接器 → 技能」，点击右上角「+」，选择「上传技能」，导入安装包并启用「智能绘图」。
 4. 新建任务，输入 `/` 选择「智能绘图」，再描述想画的内容。
 
-首次使用需要联网并允许执行命令。Skill 通过 npx 下载并缓存 [drawbuddy@0.2.1](https://www.npmjs.com/package/drawbuddy)，无需全局安装 CLI。绘图规范和素材按需联网读取。
+首次使用需要联网并允许执行命令。Skill 通过 npm 下载并缓存 [drawbuddy@latest](https://www.npmjs.com/package/drawbuddy)，无需全局安装 CLI。绘图规范和素材按需联网读取。
 
 ## 彩铅风图例
 

@@ -129,7 +129,8 @@ if notice.exists():
     shutil.copyfile(notice,remote/notice.name)
 write_json(remote/'index.json',catalog)
 with ZipFile(out/f'drawbuddy-workbuddy-{version}.zip','w',ZIP_DEFLATED) as z:
-    z.write(root/'SKILL.md','drawbuddy/SKILL.md')
+    for rel in ('SKILL.md','scripts/drawbuddy.mjs'):
+        z.write(root/rel,'drawbuddy/'+rel)
 with ZipFile(out/'drawbuddy-resources.zip','w',ZIP_DEFLATED) as z:
     for file in sorted(remote.rglob('*')):
         if file.is_file():

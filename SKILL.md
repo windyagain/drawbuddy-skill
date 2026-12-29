@@ -5,7 +5,7 @@ display_name_en: Smart Diagramming
 description: 用自然语言创建或修改可编辑的 Excalidraw 架构图、时序图、流程图、状态图和系列图卡。支持预览、指定或自动选择绘图风格，调整节点和箭头、查找图标与导出。仅解释概念或生成照片时不触发。
 description_zh: 用自然语言绘制和修改可编辑图表、图卡和系列演示页，查看风格预览，按需选取风格和素材。支持本地文件与匿名云端链接，需 Node.js 22+ 和 npm。
 description_en: Create and edit Excalidraw diagrams with styles and reusable assets. Save locally or share an editable cloud link. Requires Node.js 22+ and npm.
-version: 1.2.0
+version: 1.2.1
 author: windyagain
 examples_zh:
   - 做一套给新同事看的图卡，讲清一次代码提交如何上线。
@@ -23,9 +23,9 @@ examples_en:
 
 ## 每次任务先加载通用规范
 
-1. 检查 Node.js 22+、npm 和命令权限，缺少依赖时说明情况。DB 代指 `npx --yes drawbuddy@0.2.1`，执行时完整展开。首次运行会下载 CLI。
-2. 先执行 `npx --yes drawbuddy@0.2.1 skills show drawing`，完整读取返回的通用规范。按本次用户要求和该规范进行绘图、看样或修改，按需读取下级规范。每次重新查询以获取更新，无需安装其他 Skill。
-3. 用户要求离线或联网失败时，使用 `npx --offline --yes drawbuddy@0.2.1 skills show drawing --offline`。后续 DB 同样给 npx 加 --offline，并在 skills 和 style 命令末尾加 --offline。禁用联网素材库及云端画布。使用缓存时说明情况。无可用规范时说明限制，仅按已知需求在本地提供原生可编辑 .excalidraw，不声称已套用或验证云端规范。
+1. 需要 Node.js 22+ 和命令权限，首次安装或更新 CLI 还需要 npm。DB 代指 `node "<技能目录>/scripts/drawbuddy.mjs"`。将 <技能目录> 替换为本 SKILL.md 所在目录的绝对路径，保留引号，在用户任务目录运行。直接使用随包脚本，无需自行执行 npm、npx 或安装子技能。脚本缺失时提示重新导入完整安装包。
+2. 每次任务先执行 `node "<技能目录>/scripts/drawbuddy.mjs" skills show drawing`，完整读取返回的通用规范。按用户要求执行，按需取用下级规范。脚本自动缓存 drawbuddy@latest，每 24 小时最多检查一次 CLI 更新。此间仍按需在线获取绘图规范。
+3. 用户要求离线时从第一条命令开始就用 `node "<技能目录>/scripts/drawbuddy.mjs" --offline skills show drawing`，后续 DB 同样在脚本名后加 --offline。禁用公共素材库和云端画布。联网失败时优先使用有效缓存，说明情况。无可用规范时说明限制，仅按已知需求在本地提供原生可编辑 .excalidraw，不声称已套用或验证云端规范。
 
 ## 权限边界
 
