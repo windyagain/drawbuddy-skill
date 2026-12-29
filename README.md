@@ -13,9 +13,20 @@
 
 首次使用需要联网并允许执行命令。Skill 通过 npx 下载并缓存 [drawbuddy@0.1.0](https://www.npmjs.com/package/drawbuddy)，无需全局安装 CLI。绘图规范和素材按需联网读取。
 
-## 一张架构图，18 种画法
+## 彩铅风图例
 
-用同一张 AI Agent 服务架构图比较 18 种画风。接入层提交任务，Agent 编排层调用模型和工具，再将结果返回接入层。图中实线表示请求，虚线表示返回。
+同样的彩色斜线和手绘轮廓，可以用来画出系统角色，也可以标出一次请求经过的参与者。
+
+| [AI Agent 服务架构](assets/styles/pencil.png) | [异步任务时序](assets/styles/pencil-task.png) |
+| --- | --- |
+| ![彩铅风架构图](assets/styles/pencil.png) | ![彩铅风异步任务时序图](assets/styles/pencil-task.png) |
+| 看接入、编排、模型与工具之间的调用关系。 | 看请求何时被受理，以及任务编号如何返回。 |
+
+新版彩铅风预览。当前公开安装包 v1.1.3 暂未包含这套点名规范。
+
+## 一张架构图，19 种画法
+
+用同一张 AI Agent 服务架构图比较 19 种画风。接入层提交任务，Agent 编排层调用模型和工具，再将结果返回接入层。图中实线表示请求，虚线表示返回。
 
 试试说「用工程蓝图风画一张 AI Agent 服务架构图」。
 
@@ -23,7 +34,7 @@
 
 将对比页保存为 `styles.html` 后用浏览器打开，可以按用途筛选、放大、并排比较和下载单张 PNG。以下为独立制作的风格示意，实际生成效果会随内容和模型变化。
 
-![AI Agent 服务架构的 18 种画风](assets/styles/overview.png)
+![AI Agent 服务架构的 19 种画风](assets/styles/overview.png)
 
 | 风格与原图 | 适用场景 | 视觉特点 |
 | --- | --- | --- |
@@ -45,6 +56,7 @@
 | [字节技术文章风](assets/styles/bytedance.png) | 平台架构、技术拆解 | 统一蓝色模块头，强化平台分层。 |
 | [Apple发布会风](assets/styles/apple.png) | 产品发布、主题演讲 | 极简黑底、大字和单一高亮重点。 |
 | [白板教学风](assets/styles/whiteboard.png) | 圈注讲解、教学视频 | 红色圈注锁定讲解重点。 |
+| [彩铅风](assets/styles/pencil.png) | 技术图解、知识分享 | 用物件轮廓和斜排线区分角色，也可看[异步任务时序图](assets/styles/pencil-task.png)。 |
 
 ## WorkBuddy 实测 · 从生成到局部修改
 
