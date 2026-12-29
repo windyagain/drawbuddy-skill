@@ -13,6 +13,37 @@
 
 首次使用需要联网并允许执行命令。Skill 通过 npx 下载并缓存 [drawbuddy@0.1.0](https://www.npmjs.com/package/drawbuddy)，无需全局安装 CLI。绘图规范和素材按需联网读取。
 
+## 一张架构图，18 种画法
+
+用虚构的社区图书馆自助借书系统比较不同画风。试试说「帮我用工程蓝图风画一张自助借书架构图」。
+
+[下载离线风格对比页](https://raw.githubusercontent.com/windyagain/drawbuddy-skill/main/assets/styles/styles.html) · [查看高清总览](assets/styles/overview.png)
+
+将对比页保存为 `styles.html` 后用浏览器打开，可以按用途筛选、放大、并排比较和下载单张 PNG。以下为独立制作的风格示意，实际生成效果会随内容和模型变化。
+
+![社区图书馆自助借书的 18 种画风](assets/styles/overview.png)
+
+| 风格与原图 | 适用场景 | 视觉特点 |
+| --- | --- | --- |
+| [白板手绘风](assets/styles/outline.png) | 日常绘图、架构讨论 | 空心彩框，留白多，适合边讲边改。 |
+| [教学手绘风](assets/styles/handdrawn.png) | 协议原理、知识讲解 | 浅色框搭配手写字，便于跟踪消息方向。 |
+| [简洁专业风](assets/styles/clean.png) | 产品文档、业务流程 | 弱化装饰，让读者先看清步骤。 |
+| [技术评审风](assets/styles/technical.png) | 技术方案、复杂架构 | 分区、编号和线型便于逐条核对调用。 |
+| [演示文稿风](assets/styles/presentation.png) | PPT、技术分享 | 放大主节点，适合投影和口头讲解。 |
+| [技术博客风](assets/styles/tech-blog.png) | 技术文章、架构解析 | 编号、色带和浅底分区适合长文插图。 |
+| [暗黑科技风](assets/styles/dark.png) | 技术视频、投屏演示 | 深色底和高亮路径适合暗场播放。 |
+| [云架构风](assets/styles/cloud.png) | 云部署、微服务架构 | 资源图形与虚线边界突出服务归属。 |
+| [信息图风](assets/styles/infographic.png) | 科普、数据解读 | 大编号和对比色强调模块分工。 |
+| [手账涂鸦风](assets/styles/doodle.png) | 学习笔记、自媒体 | 纸张纹理、胶带和随手标记。 |
+| [极简黑白风](assets/styles/monochrome.png) | 论文、打印 | 依靠字重和虚实线区分信息。 |
+| [工程蓝图风](assets/styles/blueprint.png) | 系统设计、工程原理 | 制图网格、定位标记与细描边。 |
+| [便利贴风](assets/styles/sticky.png) | 头脑风暴、需求梳理 | 纸片和轻微旋转强调可移动的讨论单元。 |
+| [马卡龙风](assets/styles/pastel.png) | 知识分享、轻量课件 | 柔和色块与大圆角降低视觉密度。 |
+| [像素风](assets/styles/pixel.png) | 趣味技术科普 | 硬阴影、阶梯角与等宽字模拟游戏界面。 |
+| [字节技术文章风](assets/styles/bytedance.png) | 平台架构、技术拆解 | 统一蓝色模块头，强化平台分层。 |
+| [Apple发布会风](assets/styles/apple.png) | 产品发布、主题演讲 | 极简黑底、大字和单一高亮重点。 |
+| [白板教学风](assets/styles/whiteboard.png) | 圈注讲解、教学视频 | 红色圈注锁定讲解重点。 |
+
 ## WorkBuddy 实测 · 从生成到局部修改
 
 第一轮可以这样说：
