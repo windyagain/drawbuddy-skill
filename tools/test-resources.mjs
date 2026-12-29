@@ -59,8 +59,9 @@ test('one WorkBuddy entry follows drawing policy updates and keeps the last vali
   const zip=path.join(tmp,'drawbuddy-workbuddy-'+version+'.zip');
   const packaged=await run('python3',['-c',`import sys,zipfile
 with zipfile.ZipFile(sys.argv[1]) as z:
-    assert z.namelist()==['drawbuddy/SKILL.md','drawbuddy/scripts/drawbuddy.mjs']
-    sys.stdout.buffer.write(z.read('drawbuddy/SKILL.md'))`,zip]);
+    assert z.namelist()==['drawbuddy/SKILL.md','drawbuddy/scripts/drawbuddy.mjs','drawbuddy/_icon.png']
+    assert z.read('drawbuddy/_icon.png') == open(sys.argv[2],'rb').read()
+    sys.stdout.buffer.write(z.read('drawbuddy/SKILL.md'))`,zip,path.join(root,'assets/drawbuddy.png')]);
   assert.equal(packaged.stdout,entry);
   const args=entry.match(/scripts\/drawbuddy\.mjs" (skills show drawing)`/)[1].split(' ');
   const file=path.join(tmp,'excalidraw/drawing/references/layout.md');
@@ -224,6 +225,8 @@ test('card names work for a style with no dedicated card example', async t=>{
   t.after(()=>fs.rm(tmp,{recursive:true,force:true}));
   const run=promisify(execFile);
   await fs.mkdir(path.join(tmp,'tools'));
+  await fs.mkdir(path.join(tmp,'assets'),{recursive:true});
+  await fs.copyFile(path.join(root,'assets/drawbuddy.png'),path.join(tmp,'assets/drawbuddy.png'));
   await fs.mkdir(path.join(tmp,'references'));
   await fs.copyFile(path.join(root,'tools/package.py'),path.join(tmp,'tools/package.py'));
   await fs.copyFile(path.join(root,'SKILL.md'),path.join(tmp,'SKILL.md'));

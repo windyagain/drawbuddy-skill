@@ -131,6 +131,7 @@ write_json(remote/'index.json',catalog)
 with ZipFile(out/f'drawbuddy-workbuddy-{version}.zip','w',ZIP_DEFLATED) as z:
     for rel in ('SKILL.md','scripts/drawbuddy.mjs'):
         z.write(root/rel,'drawbuddy/'+rel)
+    z.write(root/'assets/drawbuddy.png','drawbuddy/_icon.png')
 with ZipFile(out/'drawbuddy-resources.zip','w',ZIP_DEFLATED) as z:
     for file in sorted(remote.rglob('*')):
         if file.is_file():

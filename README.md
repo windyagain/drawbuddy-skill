@@ -1,14 +1,14 @@
-# DrawBuddy · 智能绘图
+# <img src="assets/drawbuddy.png" alt="" width="42"> DrawBuddy · 智能绘图
 
 在 WorkBuddy 里用中文描述需求，生成可编辑的 Excalidraw 架构图、时序图、流程图或状态图。想调整已有图时，直接说要改哪个节点、哪条箭头，或附上原画布文件。
 
-**[下载 WorkBuddy 安装包 v1.2.1](https://github.com/windyagain/drawbuddy-skill/raw/refs/heads/main/drawbuddy-workbuddy-1.2.1.zip)** · [查看入口规则](SKILL.md) · [查看高清效果图](assets/flash-sale.png)
+**[下载 WorkBuddy 安装包 v1.2.3](./drawbuddy-workbuddy-1.2.3.zip?raw=1)** · [图解画廊](https://skills.peter-pan.website/excalidraw/gallery/index.html) · [查看入口规则](SKILL.md) · [查看高清效果图](assets/flash-sale.png)
 
-## 智能绘图 1.2.1
+## 智能绘图 1.2.3
 
 WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动脚本读取[通用绘图规范](references/drawing.md)，再按需获取图种、布局、画风和素材。首次使用需要联网。
 
-从 1.2.0 或更早版本升级时，请导入完整 ZIP 替换同名入口。旧包固定了 CLI 版本，无法自行切换到新策略。此后日常更新 CLI、绘图规范或画风无需重装入口。
+从 1.2.1 或更早版本升级时，请导入完整 ZIP 替换同名入口。旧入口仍要求明确指定云端交付。此后日常更新 CLI、绘图规范或画风无需重装入口。
 
 - 首次启动解析 npm 的 `drawbuddy@latest`，安装并检查 CLI 能否启动。后续 24 小时直接运行本地副本。到期后的首次调用检查一次，有新版才安装。没有定时后台任务。
 - 检查或安装失败时继续使用已有副本，24 小时后再检查。显式离线模式跳过更新检查，不推迟下次联网检查。未安装过且无可用 npm 缓存时，需要先联网安装。
@@ -30,6 +30,12 @@ WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动�
 - 本机渲染器的彩铅排线间距由线宽决定。带排线的主面推荐用 1.5，避免非整数间距导致空白，详见 references/style-pencil.md。
 - 每种画风的文字规范包含造型指导和视觉验收。原图只供结构参考时按目标风格重设外观。自绘、组件复用和混合绘制均可，不以导入数量评定风格。
 
+### 在线画廊
+
+[11 种画风一览](https://skills.peter-pan.website/excalidraw/gallery/index.html) · [彩铅风](https://skills.peter-pan.website/excalidraw/gallery/index.html#pencil) · [白板手绘](https://skills.peter-pan.website/excalidraw/gallery/index.html#outline) · [极简手绘](https://skills.peter-pan.website/excalidraw/gallery/index.html#minimal-sketch)
+
+运行 `python3 tools/gallery-site.py 资源包目录/excalidraw 静态输出目录` 生成 index.html。脚本逐张比对仓库作品和资源包图片，网页复用同站的画风资源。部署到 excalidraw/gallery/ 时同步检查 overview.png 是否仍与画风一览一致。只发布已公开的样例和提示词。
+
 ### 多张视觉参考
 
 画廊封面由作品的 cover 标记指定，所有画风的默认 preview.png 对应画风一览的封面。单图复用作品原图，多页作品用首页单独预览，完整图卡仍按原编号取用。更新多页封面时同步导出首页。使用 `python3 -B tools/style-showcase.py assets/showcase` 可重新生成八张原生代表作与 PNG。
@@ -48,7 +54,7 @@ WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动�
 
 维护内置图形时运行 `python3 tools/style-kits.py 临时目录`，可在末尾加风格短名只重建特定套件。工具使用本机 CLI 转换原生画布，保留未选中的套件，三页可编辑示例留在临时目录。极简手绘组件和同题样张用 `python3 tools/minimal-sketch.py 临时目录` 生成，保留三页原作作为独立参考。仅更新静态资源时重新打包资源树即可，入口和 CLI 不需要重新安装。
 
-## 已发布版 1.2.1 安装
+## 入口 1.2.3 安装
 
 1. 准备 [Node.js 22 或更高版本](https://nodejs.org/)，并确认终端可以运行 `node --version` 和 `npm --version`。
 2. 下载上方的安装包，保留 ZIP 格式。GitHub 的 **Code → Download ZIP** 会打包整个仓库，请选上方的专用安装包。
@@ -104,4 +110,6 @@ WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动�
 
 ## 保存与分享
 
-默认保存到本地。保留 `.excalidraw` 文件供下次编辑，PNG 用于预览和分享。只有明确要求云端交付时才将完整画布上传到 DrawBuddy 画布服务，持链接者可查看和修改。涉及敏感信息时请勿使用公开链接，并留意 WorkBuddy 自身的数据处理设置。
+默认返回可点击的网页编辑链接，并在当前任务目录保留同一版的 `.excalidraw` 源文件和 PNG 预览。完整画布和附件会上传到 draw.peter-pan.website，**持链接者可以查看和修改**。网页上的后续编辑不会自动覆盖本地文件。
+
+如需仅保存在本机，请说“只存本地”或“不要上传”。离线时不访问云端画布。遇到敏感内容，先在本地交付并征得同意后再上传。云端保存或核验失败时仍保留本地成果，并说明具体情况。
