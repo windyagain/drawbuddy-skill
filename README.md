@@ -2,20 +2,22 @@
 
 在 WorkBuddy 里用中文描述需求，生成可编辑的 Excalidraw 架构图、时序图、流程图或状态图。想调整已有图时，直接说要改哪个节点、哪条箭头，或附上原画布文件。
 
-**[下载 WorkBuddy 安装包 v1.2.3](./drawbuddy-workbuddy-1.2.3.zip?raw=1)** · [图解画廊](https://skills.peter-pan.website/excalidraw/gallery/index.html) · [查看入口规则](SKILL.md) · [查看高清效果图](assets/flash-sale.png)
+**[下载 WorkBuddy 安装包 v1.2.4](./drawbuddy-workbuddy-1.2.4.zip?raw=1)** · [图解画廊](https://skills.peter-pan.website/excalidraw/gallery/index.html) · [查看入口规则](SKILL.md) · [查看高清效果图](assets/flash-sale.png)
 
-## 智能绘图 1.2.3
+## 智能绘图 1.2.4
+
+WorkBuddy 市场和本地入口均显示为「智能绘图」，英文名为 Smart Diagramming。GitHub 安装包与市场提审包共用同一个 ZIP。三个快捷示例分别展示彩铅风、白板手绘和极简手绘，自选画风的 CDN 示例在概述正文里。
 
 WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动脚本读取[通用绘图规范](references/drawing.md)，再按需获取图种、布局、画风和素材。首次使用需要联网。
 
-从 1.2.1 或更早版本升级时，请导入完整 ZIP 替换同名入口。旧入口仍要求明确指定云端交付。此后日常更新 CLI、绘图规范或画风无需重装入口。
+从旧版升级时，请导入完整 ZIP 替换原有的 `drawbuddy` 入口。1.2.1 及更早版本仍要求明确指定云端交付。此后日常更新 CLI、绘图规范或画风无需重装入口。
 
 - 首次启动解析 npm 的 `drawbuddy@latest`，安装并检查 CLI 能否启动。后续 24 小时直接运行本地副本。到期后的首次调用检查一次，有新版才安装。没有定时后台任务。
 - 检查或安装失败时继续使用已有副本，24 小时后再检查。显式离线模式跳过更新检查，不推迟下次联网检查。未安装过且无可用 npm 缓存时，需要先联网安装。
 - CLI 默认缓存目录为 `~/.cache/drawbuddy/cli`，设置 `DRAWBUDDY_CACHE` 可切换缓存根目录。画风、组件和通用决策使用独立的按需更新机制，不受 24 小时限制。
 - 在仓库根目录运行 `node scripts/drawbuddy.mjs skills show drawing` 可验证入口。使用 `node scripts/drawbuddy.mjs --offline skills show drawing` 检查离线缓存。
 
-维护者使用 `python3 -B tools/package.py 新输出目录` 构建单入口 ZIP 和独立资源包。将 DRAWBUDDY_SKILLS_URL 指向含 index.json 的 excalidraw/ 测试目录，DRAWBUDDY_TEST_CLI 指向配套 draw.mjs 的绝对路径。运行 `node --test tools/test-*.mjs`。上线时保留兼容路径，先发布资源文件，再更新 manifest.json 和 index.json，最后更新 drawing 通用规范。
+维护者使用 `python3 -B tools/package.py 新输出目录` 构建单入口 ZIP 和独立资源包。打包时校验技能标识、中英文展示名，以及每种语言最多 3 条快捷示例的限制。将 DRAWBUDDY_SKILLS_URL 指向含 index.json 的 excalidraw/ 测试目录，DRAWBUDDY_TEST_CLI 指向配套 draw.mjs 的绝对路径。运行 `node --test tools/test-*.mjs`。上线时保留兼容路径，先发布资源文件，再更新 manifest.json 和 index.json，最后更新 drawing 通用规范。
 
 - 模型根据通用规范自主选择图种、画法、布局、分页和是否查公共库。画风统一登记在 references/catalog.json，signature 描述画面特征，visualCheck 指导目检。用户指定的画风优先。未指定画风时，先按内容、受众、展示环境与可读性判断适配度。适配度相近时优先彩铅风，其次白板手绘。其他画风更适合时直接选用，简洁框图保留作最后兜底。所有画风共用 presentation 进行页面组织，版式另选。
 - 可选参数保存在 cloud/风格名/references/style.json。支持字体、线宽、粗糙度、填充方式、背景、透明节点、箭头参数。区间约束保留范围内原值，颜色语义由模型决定。修改这些数据不需要修改 CLI。增加参数种类或资源格式时需要相应的 CLI 支持。
@@ -54,7 +56,7 @@ WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动�
 
 维护内置图形时运行 `python3 tools/style-kits.py 临时目录`，可在末尾加风格短名只重建特定套件。工具使用本机 CLI 转换原生画布，保留未选中的套件，三页可编辑示例留在临时目录。极简手绘组件和同题样张用 `python3 tools/minimal-sketch.py 临时目录` 生成，保留三页原作作为独立参考。仅更新静态资源时重新打包资源树即可，入口和 CLI 不需要重新安装。
 
-## 入口 1.2.3 安装
+## 入口 1.2.4 安装
 
 1. 准备 [Node.js 22 或更高版本](https://nodejs.org/)，并确认终端可以运行 `node --version` 和 `npm --version`。
 2. 下载上方的安装包，保留 ZIP 格式。GitHub 的 **Code → Download ZIP** 会打包整个仓库，请选上方的专用安装包。

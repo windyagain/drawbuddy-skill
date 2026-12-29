@@ -49,6 +49,29 @@ function connections(scene){
   return scene.elements.map(e=>Object.fromEntries(fields.map(k=>[k,e[k]])));
 }
 
+test('reject WorkBuddy listing name changes and excess examples before building', async t=>{
+  const tmp=await fs.mkdtemp(path.join(tmpdir(),'DB listing '));
+  t.after(()=>fs.rm(tmp,{recursive:true,force:true}));
+  const run=promisify(execFile);
+  await fs.mkdir(path.join(tmp,'tools'));
+  await fs.copyFile(path.join(root,'tools/package.py'),path.join(tmp,'tools/package.py'));
+  const entry=await fs.readFile(path.join(root,'SKILL.md'),'utf8');
+  for(const [key,value] of [
+    ['name','another-skill'],
+    ['display_name','DrawBuddy · 智能绘图'],
+    ['display_name_en','DrawBuddy · Smart Diagrams'],
+    ['examples_zh','\n  - a\n  - b\n  - c\n  - d'],
+    ['examples_en','\n  - a\n  - b\n  - c\n  - d'],
+  ]){
+    const bad=entry.replace(new RegExp('^'+key+':.*$', 'm'), key+': '+value);
+    assert.notEqual(bad,entry);
+    await fs.writeFile(path.join(tmp,'SKILL.md'),bad);
+    await assert.rejects(run('python3',['-B',path.join(tmp,'tools/package.py'),path.join(tmp,'dist')]),
+      err=>err.stderr.includes('ValueError:') && err.stderr.includes(key));
+    await assert.rejects(fs.stat(path.join(tmp,'dist')),{code:'ENOENT'});
+  }
+});
+
 test('one WorkBuddy entry follows drawing policy updates and keeps the last valid offline copy', async t=>{
   const tmp=await fs.mkdtemp(path.join(tmpdir(),'DB entry '));
   t.after(()=>fs.rm(tmp,{recursive:true,force:true}));

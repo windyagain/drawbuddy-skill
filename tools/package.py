@@ -10,8 +10,45 @@ from zipfile import ZipFile, ZIP_DEFLATED
 root = Path(__file__).resolve().parent.parent
 out = Path(sys.argv[1]).resolve()
 remote = out/'excalidraw'
+
+
+def workbuddy_version(entry):
+    """Validate the flat fields and block lists used by this repository's SKILL.md."""
+    parts = entry.split('---\n', 2)
+    if len(parts) != 3 or parts[0]:
+        raise ValueError('Missing WorkBuddy frontmatter')
+    fields = {}
+    current = None
+    for line in parts[1].splitlines():
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        if line.lstrip().startswith('- ') and current in ('examples_zh', 'examples_en'):
+            fields[current].append(line.strip()[2:])
+            if len(fields[current]) > 3:
+                raise ValueError(f'{current} supports at most 3 WorkBuddy examples')
+            continue
+        current, sep, value = line.partition(':')
+        if not sep or not re.fullmatch(r'[a-z][a-z_]*',current) or current in fields:
+            raise ValueError(f'Invalid or duplicate WorkBuddy field: {current}')
+        if current in ('examples_zh', 'examples_en'):
+            if value.strip():
+                raise ValueError(f'Use a block list for {current}')
+            fields[current] = []
+        else:
+            fields[current] = value.strip()
+    # Keep the existing listing identity separate from the CLI/project name.
+    for key, expected in (('name', 'drawbuddy'), ('display_name', '智能绘图'),
+                          ('display_name_en', 'Smart Diagramming')):
+        if fields.get(key) != expected:
+            raise ValueError(f'WorkBuddy {key} must be {expected}')
+    version = fields.get('version', '')
+    if not re.fullmatch(r'\d+\.\d+\.\d+(?:-[\w.-]+)?', version):
+        raise ValueError('Invalid WorkBuddy version')
+    return version
+
+
+version = workbuddy_version((root/'SKILL.md').read_text(encoding='utf-8'))
 remote.mkdir(parents=True,exist_ok=False)
-version = re.search(r'^version: (.*)$', (root/'SKILL.md').read_text(), re.M)[1]
 catalog = json.loads((root/'references/catalog.json').read_text())
 
 def write_json(file, obj):

@@ -2,29 +2,33 @@
 ## [11 种画风一览 · 打开图解画廊 ↗](https://skills.peter-pan.website/excalidraw/gallery/index.html)
 ### ![11 种画风一览](https://skills.peter-pan.website/excalidraw/gallery/overview.png)
 name: drawbuddy
-display_name: DrawBuddy · 智能绘图
-display_name_en: DrawBuddy · Smart Diagrams
+display_name: 智能绘图
+display_name_en: Smart Diagramming
 description: 智能绘图。用自然语言创建或修改可编辑的 Excalidraw 架构图、时序图、流程图、状态图和系列图卡。支持预览、指定或自动选择绘图风格，调整节点和箭头、查找图标与导出。仅解释概念或生成照片时不触发。
 description_zh: 一句话画架构图、流程图、时序图和系列图卡。11 种画风可指定或自动选。默认提供云端编辑链接，本地保留源文件和 PNG 预览。
-description_en: Describe a diagram or a series of cards. Pick one of 11 styles or let DrawBuddy choose. Get an editable cloud link, a local Excalidraw file and a PNG preview by default.
-version: 1.2.3
+description_en: Describe a diagram or a series of cards. Choose from 11 styles or let the skill pick one. Get an editable cloud link, a local Excalidraw file and a PNG preview by default.
+version: 1.2.4
 author: windyagain
 examples_zh:
-  - 为什么同一个视频在不同城市都能很快打开？画一张图，讲清 CDN 命中缓存和回源的区别。
   - 用彩铅风画一张 AI Agent 服务架构图，标出接入层、编排层、模型服务和工具之间的请求与返回。
   - 用白板手绘风画一张 Redis 主从全量同步时序图，讲清传输 RDB 快照期间的新写入怎么补齐。
   - 用极简手绘风做三张图卡，分别用一个小例子讲清分片、分布式锁和熔断。
 examples_en:
-  - Draw how a CDN serves the same video in different cities. Compare a cache hit with a request to the origin.
   - Draw a colored-pencil AI agent architecture. Show requests and responses between the gateway, orchestrator, model and tools.
   - Sketch a whiteboard sequence diagram of Redis full synchronization. Show how the replica catches up with writes during RDB transfer.
   - Make three minimal hand-drawn cards with one example each for sharding, distributed locks and circuit breakers.
 ---
-# DrawBuddy · 智能绘图
+# 智能绘图
 
 [打开图解画廊](https://skills.peter-pan.website/excalidraw/gallery/index.html) · [同题对照](https://skills.peter-pan.website/excalidraw/gallery/index.html#same)
 
 点开喜欢的作品，复制提示词，换成你要讲的主题。可以直接说想改哪个节点、哪条箭头，或附上已有的 .excalidraw 文件。
+
+想让模型自己选画风，可以直接问。
+
+> 为什么同一个视频在不同城市都能很快打开？画一张图，讲清 CDN 命中缓存和回源的区别。
+
+> Draw how a CDN serves the same video in different cities. Compare a cache hit with a request to the origin.
 
 ### [彩铅风 · AI Agent 服务架构](https://skills.peter-pan.website/excalidraw/gallery/index.html#pencil)
 
