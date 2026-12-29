@@ -15,13 +15,15 @@
 
 ## 一张架构图，18 种画法
 
-用虚构的社区图书馆自助借书系统比较不同画风。试试说「帮我用工程蓝图风画一张自助借书架构图」。
+用同一张 AI Agent 服务架构图比较 18 种画风。接入层提交任务，Agent 编排层调用模型和工具，再将结果返回接入层。图中实线表示请求，虚线表示返回。
+
+试试说「用工程蓝图风画一张 AI Agent 服务架构图」。
 
 [下载离线风格对比页](https://raw.githubusercontent.com/windyagain/drawbuddy-skill/main/assets/styles/styles.html) · [查看高清总览](assets/styles/overview.png)
 
 将对比页保存为 `styles.html` 后用浏览器打开，可以按用途筛选、放大、并排比较和下载单张 PNG。以下为独立制作的风格示意，实际生成效果会随内容和模型变化。
 
-![社区图书馆自助借书的 18 种画风](assets/styles/overview.png)
+![AI Agent 服务架构的 18 种画风](assets/styles/overview.png)
 
 | 风格与原图 | 适用场景 | 视觉特点 |
 | --- | --- | --- |
