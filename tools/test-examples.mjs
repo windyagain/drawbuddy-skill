@@ -131,6 +131,8 @@ test('gallery and CLI share examples, cache one image at a time and validate rep
       assert.deepEqual(await fs.readFile(Object.values(files)[0]),await fs.readFile(path.join(root,'assets',origin.file)));
     }
   }
+  // This section changes manifests between calls and tests live replacements.
+  env.DRAWBUDDY_REFRESH='1';
   const corrupt=structuredClone(m);
   corrupt.examples[0].file='../bad.png';
   await fs.writeFile(manifest,JSON.stringify(corrupt));
