@@ -1,6 +1,8 @@
 # <img src="assets/drawbuddy.png" alt="" width="42"> DrawBuddy · 智能绘图
 
-用自然语言画架构图、流程图、时序图和系列图卡，拿到可继续编辑的 Excalidraw 源文件和 PNG 预览。支持 13 种画风，可以点名，也可以让 AI 根据内容选择。
+用自然语言画架构图、流程图、时序图和系列图卡。支持 13 种画风，你可以指定喜欢的画风，也可以让 AI 根据内容选择。
+
+**生成后可直接在网页上手动编辑**。打开编辑链接，就能修改文字、拖动节点、调整连线。本地还会保留 Excalidraw 源文件和 PNG 预览。
 
 [浏览画廊和提示词](https://skills.peter-pan.website/excalidraw/gallery/index.html#styles) · [npm 包](https://www.npmjs.com/package/drawbuddy) · [在 WorkBuddy 中安装](#workbuddy) · [SkillHub 详情页](https://skillhub.cn/skills/user_4af6d270/drawbuddy)
 
