@@ -16,7 +16,7 @@ WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动�
 
 - 首次启动解析 npm 的 `drawbuddy@latest`，安装并检查 CLI 能否启动。后续 24 小时直接运行本地副本。到期后的首次调用检查一次，有新版才安装。没有定时后台任务。
 - 检查或安装失败时继续使用已有副本，24 小时后再检查。显式离线模式跳过更新检查，不推迟下次联网检查。未安装过且无可用 npm 缓存时，需要先联网安装。
-- CLI 默认缓存目录为 `~/.cache/drawbuddy/cli`，设置 `DRAWBUDDY_CACHE` 可切换缓存根目录。画风、组件和通用决策使用独立的按需更新机制，不受 24 小时限制。
+- CLI 默认缓存目录为 `~/.cache/drawbuddy/cli`，设置 `DRAWBUDDY_CACHE` 可切换缓存根目录。CLI 0.2.6 对远端规范、目录和资源清单另缓存 24 小时。更新通用规范后可运行 `drawbuddy skills show drawing --refresh` 立即复核。
 - 在仓库根目录运行 `node scripts/drawbuddy.mjs skills show drawing` 可验证入口。使用 `node scripts/drawbuddy.mjs --offline skills show drawing` 检查离线缓存。
 
 ## 构建、测试与部署
@@ -32,7 +32,7 @@ DRAWBUDDY_TEST_CLI="$PWD/../draw-cli-compat/draw.mjs" node --test tools/test-*.m
 
 ## 绘图与画风
 
-- 模型根据通用规范自主选择图种、画法、布局、分页和是否查公共库。画风统一登记在 references/catalog.json，signature 描述画面特征，visualCheck 指导目检。用户指定的画风优先。未指定画风时，先按内容、受众、展示环境与可读性判断适配度。适配度相近时优先彩铅风，其次白板手绘。其他画风更适合时直接选用，简洁框图保留作最后兜底。所有画风共用 presentation 进行页面组织，版式另选。
+- 模型根据通用规范自主选择图种、画法、布局、分页和是否查公共库。画风统一登记在 references/catalog.json，signature 描述画面特征，visualCheck 指导目检。用户指定画风优先，局部修改保留原画风。物件、设备、存储、系统架构与数据路径优先彩铅，时序、概念辨析和逐步推理优先白板手绘。混合题材按学习目标选择，适配度相近优先彩铅。其他特色画风可按需选用。密集图先精简装饰并调整布局，简洁框图最后兜底。所有画风共用 presentation 进行页面组织，版式另选。
 - 可选参数保存在 cloud/风格名/references/style.json。支持字体、线宽、粗糙度、填充方式、背景、透明节点、箭头参数。区间约束保留范围内原值，颜色语义由模型决定。修改这些数据不需要修改 CLI。增加参数种类或资源格式时需要相应的 CLI 支持。
 - 单图、图卡、组件预览各自独立。components.json 和 source.excalidraw 成对维护，更新原生文件后重新核对组 ID。彩铅样例来自 pratheeshpm 的 Basic system design。社区资源出处和许可见[第三方声明](THIRD_PARTY_NOTICES.txt)。
 - 打包器生成每份规范的 SKILL.md、references/layout.md，以及风格专属的 manifest.json 和校验值。资源和入口分开部署。风格画廊由 CLI 根据目录实时生成，作品库见 `assets/gallery.html`。更新 assets/examples/works.json 后用 `python3 tools/gallery.py 输出文件.html` 同时生成仓库页和独立离线页。作品归类只用于浏览，创作时按需求选择画风。
