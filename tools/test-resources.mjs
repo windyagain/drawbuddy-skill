@@ -122,7 +122,7 @@ test('packaged CLI reads deployed tree and runs from a disconnected cache',async
   const scene=async file=>JSON.parse(await fs.readFile(path.resolve(tmp,file),'utf8'));
   const catalog=await scene('excalidraw/index.json');
   const styles=catalog.filter(i=>i.name.startsWith('style-'));
-  assert.equal(styles.length,11);
+  assert.equal(styles.length,13);
   assert.ok(!catalog.some(i=>['style-presentation','style-bytedance','style-cloud','style-technical','style-handdrawn','style-whiteboard','style-tech-blog','style-monochrome','style-infographic'].includes(i.name)));
   assert.ok(catalog.some(i=>i.name==='presentation' && !i.resources));
   const listing=await db('skills','list');
@@ -132,7 +132,7 @@ test('packaged CLI reads deployed tree and runs from a disconnected cache',async
     assert.ok(style.signature && style.visualCheck && style.description.includes(style.signature));
     assert.ok((await db('skills','search',style.aliases[0])).includes(style.name));
   }
-  for(const [alias,id] of [['苹果发布会','apple'],['手帐涂鸦','doodle'],['工程蓝图','blueprint'],['暗黑科技','dark'],['马卡龙','pastel'],['极简黑白','clean']]){
+  for(const [alias,id] of [['单色点睛','spot'],['淡彩马克笔','marker'],['苹果发布会','apple'],['手帐涂鸦','doodle'],['工程蓝图','blueprint'],['暗黑科技','dark'],['马卡龙','pastel'],['极简黑白','clean']]){
     assert.ok((await db('skills','search',alias)).includes('style-'+id),alias);
   }
   const raw=JSON.parse(await fs.readFile(path.join(root,'references/catalog.json'),'utf8'));

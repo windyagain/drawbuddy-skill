@@ -256,6 +256,42 @@
     "visualCheck": "缩成小图后视线停在同一个主体上。辅助文字和连线可读，亮度与面积都让位于主体。"
   },
   {
+    "name": "style-spot",
+    "description": "单色点睛风，白纸上用石墨灰细线勾形，只用一种亮色斜排线点出关键变化",
+    "image": "assets/showcase/spot.png",
+    "aliases": [
+      "单色点睛风",
+      "单色点睛",
+      "局部着色风",
+      "单色强调风"
+    ],
+    "files": {
+      "components.png": "assets/kits/spot/components.png",
+      "components.json": "assets/kits/spot/components.json",
+      "source.excalidraw": "assets/kits/spot/source.excalidraw"
+    },
+    "signature": "白纸上用石墨灰细线勾形，只用一种亮色斜排线点出关键变化",
+    "visualCheck": "缩小后先见亮色焦点，轮廓轻而清楚，没有抢眼的黑底或粗框。去掉颜色后，仍能通过缺口、位置或标记辨认它。"
+  },
+  {
+    "name": "style-marker",
+    "description": "淡彩马克笔风，细墨线勾形，半透明宽笔扫出色面，留有白缝和叠色",
+    "image": "assets/showcase/marker.png",
+    "aliases": [
+      "淡彩马克笔风",
+      "淡彩马克笔",
+      "宽头马克笔风",
+      "淡彩笔触风"
+    ],
+    "files": {
+      "components.png": "assets/kits/marker/components.png",
+      "components.json": "assets/kits/marker/components.json",
+      "source.excalidraw": "assets/kits/marker/source.excalidraw"
+    },
+    "signature": "细墨线勾形，半透明宽笔扫出色面，留有白缝和叠色",
+    "visualCheck": "看主体内部，宽笔起落和交叠处清楚可见，细轮廓不被盖住。去掉标题下的荧光线，物件仍有马克笔质感。"
+  },
+  {
     "name": "style-clean",
     "description": "简洁框图，精确的几何框与细直线沿基线对齐，用间距和字级划分主次",
     "image": "assets/examples/orders.png",

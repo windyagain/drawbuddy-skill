@@ -762,6 +762,84 @@
       "topic": "async-tasks",
       "variant": "圈注讲解",
       "slug": "async-annotation"
+    },
+    {
+      "s": "spot",
+      "t": "分块上传，失败了要从头再来吗？",
+      "k": "概念图",
+      "form": "单图",
+      "p": "用单色点睛风，用石墨灰细线画五张风景小画，分别代表文件的五个分块。第 4 块上传失败，留下虚线空位。把待补的帆船画放在下方，用一种亮色斜排线突出船帆，箭头指向空位。说明其余四块已经保存，只需补传第 4 块。",
+      "n": 1,
+      "stride": 0,
+      "file": "showcase/spot.png",
+      "section": "featured",
+      "slug": "showcase-spot",
+      "cover": true
+    },
+    {
+      "s": "marker",
+      "t": "雨水从哪里来？",
+      "k": "概念图",
+      "form": "单图",
+      "p": "用淡彩马克笔风，把太阳、湖面、云、雨滴和山坡画在一幅连贯的风景里，讲清蒸发、凝结和降雨。用细墨线勾形，半透明宽笔扫出云层和湖面，保留纸白和叠色。",
+      "n": 1,
+      "stride": 0,
+      "file": "showcase/marker.png",
+      "section": "featured",
+      "slug": "showcase-marker",
+      "cover": true
+    },
+    {
+      "s": "spot",
+      "t": "只改了一份文件，要全传吗？",
+      "k": "流程图",
+      "form": "单图",
+      "p": "用单色点睛风，用四本书表示已同步的四份文件。只改了其中一份，用纸飞机表示只上传这一份，云端替换对应的旧版本。只给变动的书脊、纸飞机和对应的云端书脊铺同色斜线。",
+      "n": 1,
+      "stride": 0,
+      "file": "examples/spot-sync.png",
+      "section": "featured",
+      "slug": "spot-sync",
+      "topic": "file-sync"
+    },
+    {
+      "s": "spot",
+      "t": "日志里，怎么发现异常？",
+      "k": "流程图",
+      "form": "单图",
+      "p": "用单色点睛风，用卷纸、放大镜和铃铛解释日志告警。每次请求记下状态码，按分钟计算错误请求的占比，超过设定阈值就通知值班人。让同一种彩色斜线从一条错误记录延续到折线尖峰和响铃，其余用细灰线勾勒，内部留白。",
+      "n": 1,
+      "stride": 0,
+      "file": "examples/spot-alerts.png",
+      "section": "featured",
+      "slug": "spot-alerts",
+      "topic": "log-alerts"
+    },
+    {
+      "s": "marker",
+      "t": "只改了一份文件，要全传吗？",
+      "k": "流程图",
+      "form": "单图",
+      "p": "用淡彩马克笔风，用四本书表示已同步的四份文件。只改了其中一份，用纸飞机表示只上传这一份，云端替换对应的旧版本。用宽笔扫过书脊和云朵，让纸飞机与改动的书脊颜色呼应，保留笔触间的白缝。",
+      "n": 1,
+      "stride": 0,
+      "file": "examples/marker-sync.png",
+      "section": "featured",
+      "slug": "marker-sync",
+      "topic": "file-sync"
+    },
+    {
+      "s": "marker",
+      "t": "日志里，怎么发现异常？",
+      "k": "流程图",
+      "form": "单图",
+      "p": "用淡彩马克笔风，用卷纸、放大镜和铃铛解释日志告警。每次请求记下状态码，按分钟计算错误请求的占比，超过设定阈值就通知值班人。用半透明宽笔在镜片和铃铛内扫色，异常尖峰透过镜片仍然清晰。",
+      "n": 1,
+      "stride": 0,
+      "file": "examples/marker-alerts.png",
+      "section": "featured",
+      "slug": "marker-alerts",
+      "topic": "log-alerts"
     }
   ]
 }

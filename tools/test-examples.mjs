@@ -49,6 +49,27 @@ test('gallery and CLI share examples, cache one image at a time and validate rep
   assert.equal(images().length,2);
   // Check every work, including all variants of shared topics.
   const expected=gallery.samples;
+  for(const topic of ['file-sync','log-alerts']){
+    assert.deepEqual(expected.filter(c=>c.topic===topic).map(c=>c.s).sort(),['marker','spot']);
+  }
+  for(const key of ['spot','marker']){
+    const rows=expected.filter(c=>c.s===key);
+    assert.equal(rows.length,3);
+    assert.equal(rows.find(c=>c.cover).file,'showcase/'+key+'.png');
+    for(const row of rows){
+      const src=await read(path.join(root,'assets',row.file.replace(/\.png$/,'.excalidraw')));
+      const shapes=src.elements.filter(e=>!e.locked&&!e.isDeleted);
+      const hatch=shapes.filter(e=>e.fillStyle==='hachure' && e.backgroundColor!=='transparent');
+      const washes=shapes.filter(e=>e.type==='freedraw' && e.opacity<100 && e.strokeWidth>=1);
+      if(key==='spot'){
+        assert.ok(hatch.length && !washes.length,row.file);
+        assert.equal(new Set(hatch.map(e=>e.backgroundColor)).size,1);
+      }else{
+        assert.ok(!hatch.length && washes.length>=2,row.file);
+        assert.ok(washes.every(e=>e.groupIds.length && e.points.length>2),row.file);
+      }
+    }
+  }
   for(const slug of ['agent-sidebars','async-sidebars']){
     assert.equal(expected.filter(c=>c.s==='clean' && c.slug===slug && c.variant==='左侧色条' && c.p.includes('竖线')).length,1);
   }

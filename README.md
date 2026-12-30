@@ -8,6 +8,8 @@
 
 WorkBuddy 市场和本地入口均显示为「智能绘图」，英文名为 Smart Diagramming。GitHub 安装包与市场提审包共用同一个 ZIP。三个快捷示例分别展示彩铅风、白板手绘和极简手绘，自选画风的 CDN 示例在概述正文里。
 
+已发布的 1.2.4 安装包保留原有的 11 种画风说明。云端现提供 13 种画风，新增[单色点睛风](https://skills.peter-pan.website/excalidraw/gallery/index.html#spot)和[淡彩马克笔风](https://skills.peter-pan.website/excalidraw/gallery/index.html#marker)。已安装用户联网即可获取，CLI 0.2.3 修正了手绘组件的定位和笔宽缩放。
+
 WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动脚本读取[通用绘图规范](references/drawing.md)，再按需获取图种、布局、画风和素材。首次使用需要联网。
 
 从旧版升级时，请导入完整 ZIP 替换原有的 `drawbuddy` 入口。1.2.1 及更早版本仍要求明确指定云端交付。此后日常更新 CLI、绘图规范或画风无需重装入口。
@@ -34,7 +36,7 @@ WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动�
 
 ### 在线画廊
 
-[11 种画风一览](https://skills.peter-pan.website/excalidraw/gallery/index.html) · [彩铅风](https://skills.peter-pan.website/excalidraw/gallery/index.html#pencil) · [白板手绘](https://skills.peter-pan.website/excalidraw/gallery/index.html#outline) · [极简手绘](https://skills.peter-pan.website/excalidraw/gallery/index.html#minimal-sketch)
+[13 种画风一览](https://skills.peter-pan.website/excalidraw/gallery/index.html) · [彩铅风](https://skills.peter-pan.website/excalidraw/gallery/index.html#pencil) · [白板手绘](https://skills.peter-pan.website/excalidraw/gallery/index.html#outline) · [极简手绘](https://skills.peter-pan.website/excalidraw/gallery/index.html#minimal-sketch)
 
 运行 `python3 tools/gallery-site.py 资源包目录/excalidraw 静态输出目录` 生成 index.html。脚本逐张比对仓库作品和资源包图片，网页复用同站的画风资源。部署到 excalidraw/gallery/ 时同步检查 overview.png 是否仍与画风一览一致。只发布已公开的样例和提示词。
 
@@ -54,7 +56,7 @@ WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动�
 
 其中 9 套样例使用 DrawBuddy 新绘制的原生分组，每套含浏览器、手机、网关、服务、缓存、消息队列、数据库和存储副本。彩铅风沿用已有 6 个分组。极简手绘风配备独立绘制的原生组件。分片、分布式锁和熔断三页原图来自本地 WorkBuddy 作品，主体素材来自 Michel Caradec 的 Cloud Design Patterns。画廊按主体画法归类，原始生成过程和素材出处另行保留。各风格的组件名称和数量可以不同，读取当前版本的 components.json 获取分组，勿跨版本保存组 ID。公共素材库仍可按需选用。
 
-维护内置图形时运行 `python3 tools/style-kits.py 临时目录`，可在末尾加风格短名只重建特定套件。工具使用本机 CLI 转换原生画布，保留未选中的套件，三页可编辑示例留在临时目录。极简手绘组件和同题样张用 `python3 tools/minimal-sketch.py 临时目录` 生成，保留三页原作作为独立参考。仅更新静态资源时重新打包资源树即可，入口和 CLI 不需要重新安装。
+维护内置图形时运行 `python3 tools/style-kits.py 临时目录`，可在末尾加风格短名只重建特定套件。工具使用本机 CLI 转换原生画布，保留未选中的套件，三页可编辑示例留在临时目录。极简手绘组件和同题样张用 `python3 tools/minimal-sketch.py 临时目录` 生成，保留三页原作作为独立参考。单色点睛和淡彩马克笔的组件由各自的三张原生作品提取，运行 `python3 tools/ink-kits.py` 重建两套组件索引、画布和预览。仅更新静态资源时重新打包资源树即可，入口和 CLI 不需要重新安装。
 
 ## 入口 1.2.4 安装
 
@@ -94,6 +96,8 @@ WorkBuddy 只需安装一个技能。每次任务通过随包的 Node.js 启动�
 | [工程蓝图风](assets/showcase/blueprint.png) | 深蓝图纸上画细线结构，用刻度、定位十字和工程标注交代位置 | [style-blueprint](references/style-blueprint.md) |
 | [马卡龙风](assets/showcase/pastel.png) | 用柔和圆润的浅色块拼出主体，靠相邻色面的深浅变化区分层次 | [style-pastel](references/style-pastel.md) |
 | [Apple 发布会风](assets/showcase/apple.png) | 用大幅留白托起一个主角，配一句醒目的短标题 | [style-apple](references/style-apple.md) |
+| [单色点睛风](assets/showcase/spot.png) | 白纸上用石墨灰细线勾形，只用一种亮色斜排线点出关键变化 | [style-spot](references/style-spot.md) |
+| [淡彩马克笔风](assets/showcase/marker.png) | 细墨线勾形，半透明宽笔扫出色面，留有白缝和叠色 | [style-marker](references/style-marker.md) |
 | [简洁框图](assets/examples/orders.png) | 精确的几何框与细直线沿基线对齐，用间距和字级划分主次 | [style-clean](references/style-clean.md) |
 
 ## WorkBuddy 实测 · 从生成到局部修改
